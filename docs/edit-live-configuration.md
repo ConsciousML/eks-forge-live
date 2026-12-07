@@ -38,10 +38,7 @@ The `.hcl` files at the root of `live/`, such as [`dns.hcl`](../live/dns.hcl) an
 
 ## Enable or Disable an Optional Feature
 
-Each [optional feature](/docs/optional-features/), such as `gpu`, is turned on by one toggle, for both `staging` and `prod`. To enable one, set its toggle to `true` in your `.env` file, as described in the [`FEATURE_GPU_ENABLED`](/docs/reference/environment_variable/#feature_gpu_enabled) reference, then rerun the [Feature Toggles](/docs/deployment/get-started/live-repository-setup/#feature-toggles) bootstrap pipeline, so CI and CD deploy it. For `gpu`, first request its quotas by rerunning the [AWS Service Quotas](/docs/quickstart/bootstrap/aws_service_quotas/) bootstrap pipeline from your catalog fork, with the toggle set. CD deploys the feature to `prod` on its next run. A toggle change leaves no diff to merge, so to deploy it now, run CD by hand:
-```bash
-gh workflow run cd.yaml
-```
+Each [optional feature](/docs/optional-features/), such as `gpu`, is turned on by one toggle, for both `staging` and `prod`. To enable one, set its toggle to `true` in your `.env` file, as described in the [`FEATURE_GPU_ENABLED`](/docs/reference/environment_variable/#feature_gpu_enabled) reference, then rerun the [Feature Toggles](/docs/deployment/get-started/live-repository-setup/#feature-toggles) bootstrap pipeline, so CI and CD deploy it. For `gpu`, first request its quotas by rerunning the [AWS Service Quotas](/docs/quickstart/bootstrap/aws_service_quotas/) bootstrap pipeline from your catalog fork, with the toggle set. A toggle change leaves no diff to merge, so CD deploys the feature to `prod` with the next pull request you merge without the `skip-cd` label.
 
 To disable one, follow [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
 
