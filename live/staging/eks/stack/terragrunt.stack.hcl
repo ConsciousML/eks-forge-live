@@ -1234,9 +1234,10 @@ unit "domain_name_hubble" {
 }
 
 # --- Optional features ---
-# Off unless FEATURE_<NAME>_ENABLED is "true". Destroy a feature before disabling it, since a
-# disabled feature is no longer generated. Run `terragrunt stack clean` after changing one, since
-# `stack generate` keeps a feature's directory.
+# Off unless FEATURE_<NAME>_ENABLED is "true". To disable a feature, destroy it while its toggle is
+# still set, since a disabled feature is no longer generated, then unset the toggle and rerun the
+# feature_toggles bootstrap (see Disable an Optional Feature on the docs site). Run
+# `terragrunt stack clean` after changing one, since `stack generate` keeps a feature's directory.
 
 stack "gpu" {
   source  = "git::git@github.com:${local.github_owner_catalog}/${local.github_repo_name_catalog}.git//stacks/gpu?ref=${local.version_catalog}"
