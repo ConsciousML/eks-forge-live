@@ -24,5 +24,5 @@ gh variable list
 You should see a `FEATURE_<NAME>_ENABLED` variable for each feature you enabled, and none for the others.
 
 :::warning
-Rerun this pipeline each time you enable or disable a feature, even the last one. To disable a feature, rerun it first, then destroy the feature, as described in [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
+Rerun this pipeline each time you enable or disable a feature, even the last one. To disable a feature, destroy it first, then rerun this pipeline right after, as described in [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
 :::

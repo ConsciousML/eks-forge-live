@@ -1234,9 +1234,9 @@ unit "domain_name_hubble" {
 }
 
 # --- Optional features ---
-# Off unless FEATURE_<NAME>_ENABLED is "true". To disable a feature, unset its toggle and rerun the
-# feature_toggles bootstrap first, then destroy it with the toggle set for that shell only, since a
-# disabled feature is no longer generated (see Disable an Optional Feature on the docs site). Run
+# Off unless FEATURE_<NAME>_ENABLED is "true". To disable a feature, destroy it while its toggle is
+# still set, since a disabled feature is no longer generated, then unset the toggle and rerun the
+# feature_toggles bootstrap (see Disable an Optional Feature on the docs site). Run
 # `terragrunt stack clean` after changing one, since `stack generate` keeps a feature's directory.
 
 stack "gpu" {
