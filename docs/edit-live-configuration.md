@@ -38,7 +38,7 @@ The `.hcl` files at the root of `live/`, such as [`dns.hcl`](../live/dns.hcl) an
 
 ## Enable or Disable an Optional Feature
 
-Each [optional feature](/docs/optional-features/), such as `gpu`, is turned on by one toggle, for both `staging` and `prod`. To enable one, follow its page under [Optional Features](/docs/optional-features/). To disable one, follow [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
+Each [optional feature](/docs/optional-features/), such as `gpu`, is turned on by one toggle, for both `staging` and `prod`. To enable one, set its toggle to `true` in your `.env` file, as described in the [`FEATURE_GPU_ENABLED`](/docs/reference/environment_variable/#feature_gpu_enabled) reference, then rerun the [Feature Toggles](/docs/deployment/get-started/live-repository-setup/#feature-toggles) bootstrap pipeline, so CI and CD deploy it. To disable one, follow [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
 
 ## Edit the Bootstrap Configuration
 
